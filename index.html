@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bootstrap Registration</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      background-image: url("7179006.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 40px;
+      text-shadow: 3px 3px 5px #000000cc; 
+    }
+
+    h1 span {
+      font-size: 80px;
+      color: #f0e500; 
+      font-family: "Press Start 2P", system-ui;
+      text-transform: uppercase;
+      display: inline-block;
+      position: relative;
+      animation: bounce 0.3s ease infinite alternate;
+    }
+
+    h1 span:nth-child(2) { animation-delay: 0.1s; }
+    h1 span:nth-child(3) { animation-delay: 0.2s; }
+    h1 span:nth-child(4) { animation-delay: 0.3s; }
+    h1 span:nth-child(5) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      to {
+        top: -20px;
+        text-shadow:
+          0 1px 0 #ccc,
+          0 2px 0 #ccc,
+          0 3px 0 #ccc,
+          0 4px 0 #ccc;
+      }
+    }
+
+    .form-page {
+      display: none;
+    }
+
+    .form-page.active {
+      display: block;
+    }
+
+    .card {
+      background-color: rgba(0, 0, 0, 0.6); 
+      color: #fff;
+    }
+
+    #umaLead, #umaChase {
+  position: absolute;
+  bottom: 50px;            /* distance from bottom */
+  width: 100px;
+  height: auto;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Lead Uma animation */
+#umaLead {
+  left: -150px;
+  animation: moveLead 10s linear infinite;
+}
+
+/* Chasing Uma animation with delay */
+#umaChase {
+  left: -150px;
+  animation: moveChase 10s linear infinite;
+  animation-delay: 1s; /* delay so it starts behind */
+}
+
+/* Keyframes */
+@keyframes moveLead {
+  0% { left: -150px; }
+  100% { left: 100vw; }
+}
+
+@keyframes moveChase {
+  0% { left: -150px; }
+  100% { left: 100vw; }
+}
+
+.card {
+  position: relative;
+  z-index: 2; 
+  background-color: rgba(0,0,0,0.6);
+}
+
+
+  </style>
+</head>
+
+<body>
+  <h1>
+    <span>H</span>
+    <span>E</span>
+    <span>L</span>
+    <span>L</span>
+    <span>O</span>
+  </h1>
+    <img src="uma-musume-yudine.gif" id="umaLead" alt="Lead Uma" />
+<img src="ウマ娘-uma-musume.gif" id="umaChase" alt="Chasing Uma" />
+
+    
+  <div class="container-fluid d-flex justify-content-center py-5">
+    <div class="card shadow p-4" style="width: 100%; max-width: 400px;">
+      <h3 class="text-center mb-4">Register</h3>
+
+      <form id="registerForm">
+        <!-- PAGE 1 -->
+        <div class="form-page active" id="page1">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="First Name" required />
+            </div>
+
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="Last Name" required />
+            </div>
+
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="Username" required />
+            </div>
+
+            <div class="col-md-6">
+              <input type="tel" class="form-control" placeholder="Phone Number" required />
+            </div>
+
+            <div class="col-12">
+              <input type="email" class="form-control" placeholder="Your Email Address" required />
+            </div>
+
+            <div class="col-md-6">
+              <select class="form-select" required>
+                <option value="">Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <input type="date" class="form-control" required />
+            </div>
+
+            <div class="col-12">
+              <button type="button" class="btn btn-primary w-100 mt-3" onclick="nextPage()">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 2 -->
+        <div class="form-page" id="page2">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <select class="form-select" required>
+                <option value="">Country</option>
+                <option>PHILIPPINE</option>
+                <option>PHILIPPINE</option>
+                <option>PHILIPPINE</option>
+                <option>PHILIPPINE</option>
+                <option>PHILIPPINE</option>
+                <option>PHILIPPINE</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <input type="text" class="form-control" placeholder="Company Name" />
+            </div>
+
+            <div class="col-md-6">
+              <textarea class="form-control" rows="2" placeholder="Home Address"></textarea>
+            </div>
+
+            <div class="col-md-6">
+              <textarea class="form-control" rows="2" placeholder="Office Address"></textarea>
+            </div>
+
+            <div class="col-md-6">
+              <input type="password" class="form-control" placeholder="Password" required />
+            </div>
+
+            <div class="col-md-6">
+              <input type="password" class="form-control" placeholder="Confirm Password" required />
+            </div>
+
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" required />
+                <label class="form-check-label">I agree with the terms & conditions</label>
+              </div>
+
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" />
+                <label class="form-check-label">Receive best offers and updates</label>
+              </div>
+            </div>
+
+            <div class="col-6">
+              <button type="button" class="btn btn-secondary w-100 mt-3" onclick="prevPage()">Back</button>
+            </div>
+
+            <div class="col-6">
+              <button type="submit" class="btn btn-success w-100 mt-3">Register</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <p class="text-center mt-3">
+        Already have an account? <a href="#">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+function nextPage() {
+  const page1 = document.getElementById("page1");
+  const inputs = page1.querySelectorAll("input[required], select[required]");
+
+  let allFilled = true;
+  inputs.forEach(input => {
+    if (!input.value) {
+      allFilled = false;
+      input.classList.add("is-invalid"); 
+    } else {
+      input.classList.remove("is-invalid");
+    }
+  });
+
+  if (!allFilled) {
+    alert("Please fill all required fields before continuing!");
+    return; 
+  }
+
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+}
+</script>
+
+</body>
+</html>
